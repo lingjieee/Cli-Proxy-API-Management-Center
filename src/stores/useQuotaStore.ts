@@ -14,6 +14,7 @@ import type {
   DevinQuotaState,
   KimiQuotaState,
   CopilotQuotaState,
+  GoogleUltraQuotaState,
   MetaQuotaState,
   QoderQuotaState,
   PluginQuotaState,
@@ -39,6 +40,7 @@ interface QuotaStoreState {
   devinQuota: Record<string, DevinQuotaState>;
   kimiQuota: Record<string, KimiQuotaState>;
   copilotQuota: Record<string, CopilotQuotaState>;
+  googleUltraQuota: Record<string, GoogleUltraQuotaState>;
   metaQuota: Record<string, MetaQuotaState>;
   qoderQuota: Record<string, QoderQuotaState>;
   pluginQuota: Record<string, PluginQuotaState>;
@@ -56,6 +58,7 @@ interface QuotaStoreState {
   setDevinQuota: (updater: QuotaUpdater<Record<string, DevinQuotaState>>) => void;
   setKimiQuota: (updater: QuotaUpdater<Record<string, KimiQuotaState>>) => void;
   setCopilotQuota: (updater: QuotaUpdater<Record<string, CopilotQuotaState>>) => void;
+  setGoogleUltraQuota: (updater: QuotaUpdater<Record<string, GoogleUltraQuotaState>>) => void;
   setMetaQuota: (updater: QuotaUpdater<Record<string, MetaQuotaState>>) => void;
   setQoderQuota: (updater: QuotaUpdater<Record<string, QoderQuotaState>>) => void;
   setPluginQuota: (updater: QuotaUpdater<Record<string, PluginQuotaState>>) => void;
@@ -82,6 +85,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
   devinQuota: {},
   kimiQuota: {},
   copilotQuota: {},
+  googleUltraQuota: {},
   metaQuota: {},
   qoderQuota: {},
   pluginQuota: {},
@@ -160,6 +164,8 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
     })),
   setCopilotQuota: (updater) =>
     set((state) => ({ copilotQuota: resolveUpdater(updater, state.copilotQuota) })),
+  setGoogleUltraQuota: (updater) =>
+    set((state) => ({ googleUltraQuota: resolveUpdater(updater, state.googleUltraQuota) })),
   setMetaQuota: (updater) =>
     set((state) => ({ metaQuota: resolveUpdater(updater, state.metaQuota) })),
   setQoderQuota: (updater) =>
@@ -201,6 +207,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
           devinQuota: omitNames(state.devinQuota),
           kimiQuota: omitNames(state.kimiQuota),
           copilotQuota: omitNames(state.copilotQuota),
+          googleUltraQuota: omitNames(state.googleUltraQuota),
           metaQuota: omitNames(state.metaQuota),
           qoderQuota: omitNames(state.qoderQuota),
           pluginQuota: omitNames(state.pluginQuota),
@@ -218,6 +225,7 @@ export const useQuotaStore = create<QuotaStoreState>((set) => ({
         devinQuota: {},
         kimiQuota: {},
         copilotQuota: {},
+        googleUltraQuota: {},
         metaQuota: {},
         qoderQuota: {},
         pluginQuota: {},

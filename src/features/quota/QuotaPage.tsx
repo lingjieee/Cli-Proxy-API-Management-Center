@@ -146,6 +146,7 @@ export function QuotaPage() {
   const kiroQuota = useQuotaStore((state) => state.kiroQuota);
   const kimiQuota = useQuotaStore((state) => state.kimiQuota);
   const copilotQuota = useQuotaStore((state) => state.copilotQuota);
+  const googleUltraQuota = useQuotaStore((state) => state.googleUltraQuota);
   const metaQuota = useQuotaStore((state) => state.metaQuota);
   const qoderQuota = useQuotaStore((state) => state.qoderQuota);
   const pluginQuota = useQuotaStore((state) => state.pluginQuota);
@@ -161,11 +162,15 @@ export function QuotaPage() {
         kiro: kiroQuota,
         kimi: kimiQuota,
         copilot: copilotQuota,
+        'google-ultra': googleUltraQuota,
         meta: metaQuota,
         qoder: qoderQuota,
         plugin: pluginQuota,
         xai: xaiQuota,
-      }) as unknown as Record<QuotaProviderType, Record<string, QuotaCardState>>,
+      } satisfies Record<QuotaProviderType, unknown>) as unknown as Record<
+        QuotaProviderType,
+        Record<string, QuotaCardState>
+      >,
 
     [
       antigravityQuota,
@@ -175,6 +180,7 @@ export function QuotaPage() {
       kiroQuota,
       kimiQuota,
       copilotQuota,
+      googleUltraQuota,
       metaQuota,
       qoderQuota,
       pluginQuota,
@@ -191,7 +197,7 @@ export function QuotaPage() {
   /* ---------- 归类 / 过滤 / 排序 / 分页 ---------- */
 
   // 只在「最快恢复优先」下订阅分钟时钟。默认序下不门控的话，pageItems 每分钟
-  // 换一次身份，会反复空转下面那个「刷新全部」的 loading 下降沿 effect。
+  // 换一次身份，会反复空转下面那个「刷新本页额度」的 loading 下降沿 effect。
   const tick = useNow(sortMode !== 'default');
   const sortNow = sortMode === 'default' ? 0 : tick;
 
@@ -300,8 +306,8 @@ export function QuotaPage() {
   const pendingRefreshRef = useRef<number | null>(null);
   const prevLoadingRef = useRef(loading);
 
-  // 刷新全部：先重取文件列表，待其落定（loading 下降沿）再批量拉当前页额度
-  const handleRefreshAll = useCallback(() => {
+  // 刷新本页额度：先重取文件列表，待其落定（loading 下降沿）再批量拉当前页额度
+  const handleRefreshPage = useCallback(() => {
     if (disableControls) return;
     pendingRefreshRef.current = sessionGeneration;
     void loadFiles();
@@ -400,7 +406,7 @@ export function QuotaPage() {
         attentionCount={attentionCount}
         refreshing={loading || batchLoading}
         disableControls={disableControls}
-        onRefreshAll={handleRefreshAll}
+        onRefreshPage={handleRefreshPage}
       />
 
       <section className={styles.workbench}>
